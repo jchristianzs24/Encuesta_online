@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
-// Servir archivos estáticos desde la carpeta actual
+const fs = require('fs');
 app.use(express.static(process.cwd()));
 
 // Las credenciales se leen desde variables de entorno
@@ -19,7 +19,17 @@ const N8N_WEBHOOK = process.env.N8N_WEBHOOK_URL;
 
 // Ruta explícita para servir el archivo index.html
 app.get('/', (req, res) => {
-    res.sendFile(path.join(process.cwd(), 'index.html'));
+    const file = path.join(process.cwd(), 'index.html');
+    const altFile = path.join(process.cwd(), '..', 'index.html');
+    
+    if (fs.existsSync(file)) {
+        res.sendFile(file);
+    } else if (fs.existsSync(altFile)) {
+        res.sendFile(altFile);
+    } else {
+        console.error('index.html no encontrado en:', file, 'ni en:', altFile);
+        res.status(404).send('Error: index.html no encontrado');
+    }
 });
 
 app.post('/submit', async (req, res) => {
