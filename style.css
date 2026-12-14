@@ -1,0 +1,114 @@
+:root {
+    --black: #121212;
+    --violet: #7e57c2;
+    --blue: #2979ff;
+    --white: #ffffff;
+    --gray: #1e1e1e;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+}
+
+.container {
+    background-color: var(--gray);
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+    border: 2px solid var(--violet);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+}
+
+h1 {
+    color: var(--blue);
+    text-align: center;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--violet);
+    background-color: var(--black);
+    color: var(--white);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.scale-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--violet);
+    background-color: var(--black);
+    color: var(--white);
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.scale-btn:hover {
+    background-color: var(--violet);
+}
+
+.scale-btn.selected {
+    background-color: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+}
+
+.submit-btn {
+    background-color: var(--violet);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    width: 100%;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.submit-btn:hover {
+    background-color: var(--blue);
+}
+
+#successMessage {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2em;
+    color: var(--white);
+}
+
+.reset-btn {
+    background-color: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+}

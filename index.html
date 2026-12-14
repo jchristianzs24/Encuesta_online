@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta Antigravity</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 id="formTitle">Encuesta del Curso Antigravity</h1>
+        <form id="surveyForm">
+            <label for="id_estudiante">ID del Estudiante:</label>
+            <input type="text" id="id_estudiante" name="id_estudiante" required>
+
+            <div class="scale-question" data-name="nivel_satisfaccion">
+                <label>Nivel de satisfacción (1-5):</label>
+                <div class="button-group">
+                    <button type="button" class="scale-btn" data-value="1">1</button>
+                    <button type="button" class="scale-btn" data-value="2">2</button>
+                    <button type="button" class="scale-btn" data-value="3">3</button>
+                    <button type="button" class="scale-btn" data-value="4">4</button>
+                    <button type="button" class="scale-btn" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="nivel_satisfaccion" id="nivel_satisfaccion" required>
+            </div>
+
+            <div class="scale-question" data-name="claridad_contenido">
+                <label>Claridad del contenido (1-5):</label>
+                <div class="button-group">
+                    <button type="button" class="scale-btn" data-value="1">1</button>
+                    <button type="button" class="scale-btn" data-value="2">2</button>
+                    <button type="button" class="scale-btn" data-value="3">3</button>
+                    <button type="button" class="scale-btn" data-value="4">4</button>
+                    <button type="button" class="scale-btn" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="claridad_contenido" id="claridad_contenido" required>
+            </div>
+
+            <div class="scale-question" data-name="aplicabilidad_practica">
+                <label>Aplicabilidad práctica (1-5):</label>
+                <div class="button-group">
+                    <button type="button" class="scale-btn" data-value="1">1</button>
+                    <button type="button" class="scale-btn" data-value="2">2</button>
+                    <button type="button" class="scale-btn" data-value="3">3</button>
+                    <button type="button" class="scale-btn" data-value="4">4</button>
+                    <button type="button" class="scale-btn" data-value="5">5</button>
+                </div>
+                <input type="hidden" name="aplicabilidad_practica" id="aplicabilidad_practica" required>
+            </div>
+
+            <label for="comentarios_adicionales">Comentarios adicionales:</label>
+            <textarea id="comentarios_adicionales" name="comentarios_adicionales" rows="4"></textarea>
+
+            <button type="submit" class="submit-btn">Enviar Encuesta</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
