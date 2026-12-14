@@ -9,7 +9,7 @@ app.use(express.json());
 app.use(cors());
 
 // Servir archivos estáticos desde la carpeta actual
-app.use(express.static(path.join(__dirname, '.')));
+app.use(express.static(process.cwd()));
 
 // Las credenciales se leen desde variables de entorno
 const AIRTABLE_API_KEY = process.env.AIRTABLE_API_KEY;
@@ -19,7 +19,7 @@ const N8N_WEBHOOK = process.env.N8N_WEBHOOK_URL;
 
 // Ruta explícita para servir el archivo index.html
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+    res.sendFile(path.join(process.cwd(), 'index.html'));
 });
 
 app.post('/submit', async (req, res) => {
