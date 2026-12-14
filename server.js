@@ -19,15 +19,16 @@ const N8N_WEBHOOK = process.env.N8N_WEBHOOK_URL;
 
 // Ruta explícita para servir el archivo index.html
 app.get('/', (req, res) => {
-    const file = path.join(process.cwd(), 'index.html');
-    const altFile = path.join(process.cwd(), '..', 'index.html');
+    const cwd = process.cwd();
+    console.log('Directorio actual:', cwd);
+    console.log('Archivos en directorio:', fs.readdirSync(cwd));
+    
+    const file = path.join(cwd, 'index.html');
     
     if (fs.existsSync(file)) {
         res.sendFile(file);
-    } else if (fs.existsSync(altFile)) {
-        res.sendFile(altFile);
     } else {
-        console.error('index.html no encontrado en:', file, 'ni en:', altFile);
+        console.error('index.html no encontrado en:', file);
         res.status(404).send('Error: index.html no encontrado');
     }
 });
